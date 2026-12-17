@@ -44,7 +44,7 @@
                         <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
                         <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
                     </span>
-                    Laravel 12 &middot; Filament 4 &middot; Multi-Tenant
+                    Laravel 13 &middot; Filament 5 &middot; Multi-Tenant
                     <x-heroicon-o-arrow-right class="h-3.5 w-3.5" />
                 </a>
 

@@ -1,8 +1,11 @@
 <?php
 
+use App\Http\Middleware\ApiAccessMiddleware;
+use App\Http\Middleware\CheckStorageLimitMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Support\Facades\Route;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -11,20 +14,15 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
         then: function () {
-            \Illuminate\Support\Facades\Route::prefix('filament')
+            Route::prefix('filament')
                 ->name('filament.')
                 ->group(base_path('routes/filament.php'));
         }
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->web(append: [
-            \Alizharb\FilamentThemesManager\Http\Middleware\ThemePreviewMiddleware::class,
-            //            \App\Http\Middleware\RedirectIfUserNotSubscribedMiddleware::class
-        ]);
-
         $middleware->alias([
-            'api.access' => \App\Http\Middleware\ApiAccessMiddleware::class,
-            'storage.limit' => \App\Http\Middleware\CheckStorageLimitMiddleware::class,
+            'api.access' => ApiAccessMiddleware::class,
+            'storage.limit' => CheckStorageLimitMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

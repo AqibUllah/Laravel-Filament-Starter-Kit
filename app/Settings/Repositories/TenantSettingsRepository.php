@@ -34,7 +34,7 @@ class TenantSettingsRepository extends DatabaseSettingsRepository
         return $builder;
     }
 
-    public function createProperty(string $group, string $name, $payload): void
+    public function createProperty(string $group, string $name, $payload, bool $locked = false): void
     {
         $tenantId = $this->currentTenantId();
 
@@ -42,7 +42,7 @@ class TenantSettingsRepository extends DatabaseSettingsRepository
             'group' => $group,
             'name' => $name,
             'payload' => $this->encode($payload),
-            'locked' => false,
+            'locked' => $locked,
             'tenant_id' => $tenantId,
         ]);
     }

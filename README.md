@@ -4,12 +4,12 @@
 <h1 align="center">🚀 Laravel Filament SaaS Starter Kit</h1>
 
 <p align="center">
-  A powerful and extendable multi-tenant SaaS starter built with <strong>Laravel 12</strong> and <strong>Filament</strong> 4.x.
+  A powerful and extendable multi-tenant SaaS starter built with <strong>Laravel 13</strong> and <strong>Filament</strong> 5.x.
 </p>
 
 <p align="center">
   <img alt="PHP" src="https://img.shields.io/badge/PHP-^8.2-blue">
-  <img alt="Laravel" src="https://img.shields.io/badge/Laravel-12-red">
+  <img alt="Laravel" src="https://img.shields.io/badge/Laravel-13-red">
   <img alt="Filament" src="https://img.shields.io/badge/Filament-^4.x-orange">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
 </p>
@@ -102,7 +102,7 @@ Includes:
   - Fine-grained access control per team
 
 - 🧰 **Developer-Friendly**
-  - Uses Laravel's latest features (v12+)
+  - Uses Laravel's latest features (v13+)
   - Built with Filament (v4+) — fast, beautiful admin UI
   - Easily extendable with custom widgets, panels, and resources
 
@@ -122,8 +122,8 @@ If you like this project, **please give it a ⭐** — it really helps others fi
 
 ## 🛠 Tech Stack
 
-- **Laravel** 12+
-- **Filament** 4.x (Admin UI)
+- **Laravel** 13+
+- **Filament** 5.x (Admin UI)
 - **Spatie Laravel Permission** (Roles & Permissions)
 - **Filament Shield** (Permission generator)
 - **Livewire** (Dynamic components)

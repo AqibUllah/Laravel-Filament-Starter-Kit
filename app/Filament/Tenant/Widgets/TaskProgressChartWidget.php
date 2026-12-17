@@ -11,11 +11,12 @@ use Filament\Facades\Filament;
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Schema;
 use Filament\Widgets\ChartWidget;
+use Filament\Widgets\ChartWidget\Concerns\HasFiltersForm;
 use Illuminate\Support\Carbon;
 
 class TaskProgressChartWidget extends ChartWidget
 {
-    use ChartWidget\Concerns\HasFiltersSchema;
+    use HasFiltersForm;
 
     protected static ?int $sort = 2;
 
@@ -77,10 +78,10 @@ class TaskProgressChartWidget extends ChartWidget
                 })->pluck('name', 'id')->toArray()),
             Select::make('dateRange')
                 ->options([
-                '7' => 'Last 7 days',
-                '30' => 'Last 30 days',
-                '90' => 'Last 90 days',
-                '365' => 'Last year',
+                    '7' => 'Last 7 days',
+                    '30' => 'Last 30 days',
+                    '90' => 'Last 90 days',
+                    '365' => 'Last year',
                 ]),
         ]);
     }

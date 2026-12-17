@@ -2,7 +2,6 @@
 
 namespace App\Providers\Filament;
 
-use Alizharb\FilamentThemesManager\FilamentThemesManagerPlugin;
 use App\Filament\Tenant\Pages\Dashboard;
 use App\Filament\Tenant\Pages\Plans;
 use App\Filament\Tenant\Pages\PlansDashboard;
@@ -12,6 +11,7 @@ use App\Filament\Tenant\Pages\Team\Profile as TeamProfile;
 use App\Filament\Tenant\Pages\Tenancy\RegisterTeam;
 use App\Filament\Tenant\Resources\Tasks\Widgets\TimeTrackingWidget;
 use App\Filament\Tenant\Widgets\TaskStatsWidget;
+use App\Http\Middleware\CheckStorageLimitMiddleware;
 use App\Http\Middleware\RecordUsageMiddleware;
 use App\Http\Middleware\RedirectIfUserNotSubscribedMiddleware;
 use App\Models\Team;
@@ -28,13 +28,14 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationItem;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Support\Enums\Width;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
-use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Config;
@@ -158,7 +159,7 @@ class TenantPanelProvider extends PanelProvider
                 TaskDashboard::class,
             ])
             ->navigationItems([
-                \Filament\Navigation\NavigationItem::make('Billing')
+                NavigationItem::make('Billing')
                     ->url(fn (): string => route('filament.tenant.tenant.billing', ['tenant' => filament()->getTenant()]))
                     ->icon('heroicon-o-credit-card')
                     ->sort(3),
@@ -175,31 +176,30 @@ class TenantPanelProvider extends PanelProvider
                 StartSession::class,
                 AuthenticateSession::class,
                 ShareErrorsFromSession::class,
-                VerifyCsrfToken::class,
+                PreventRequestForgery::class,
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
             ->plugins([
                 FilamentSocialitePlugin::make()
-                ->registration()
-                ->providers([
-                    Provider::make('google')
-                        ->visible(fn () => $settings->google_login)
-                        ->color('danger')
-                        ->icon('fab-google'),
-                    Provider::make('github')
-                        ->visible(fn () => $settings->github_login)
-                    ->icon('fab-github'),
+                    ->registration()
+                    ->providers([
+                        Provider::make('google')
+                            ->visible(fn () => $settings->google_login)
+                            ->color('danger')
+                            ->icon('fab-google'),
+                        Provider::make('github')
+                            ->visible(fn () => $settings->github_login)
+                            ->icon('fab-github'),
 
-                ]),
+                    ]),
                 FilamentShieldPlugin::make()
                     ->globallySearchable()
                     ->ScopeToTenant()
                     ->navigationSort(5)
                     ->navigationGroup('User Management')
                     ->globalSearchResultsLimit(50),
-                FilamentThemesManagerPlugin::make(),
                 FilamentLaravelLogPlugin::make()
                     ->navigationGroup('Settings')
                     ->logDirs([
@@ -213,7 +213,7 @@ class TenantPanelProvider extends PanelProvider
             ->tenantMiddleware([
                 SyncShieldTenant::class,
                 RedirectIfUserNotSubscribedMiddleware::class,
-                \App\Http\Middleware\CheckStorageLimitMiddleware::class,
+                CheckStorageLimitMiddleware::class,
             ], isPersistent: true)
             ->middleware([
                 // Existing middleware are above; add usage recording as a global middleware for tenant panel

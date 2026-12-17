@@ -26,20 +26,20 @@ class ShieldSeeder extends Seeder
             [
                 'name' => 'super_admin',
                 'guard_name' => 'web',
-                'permissions' => $tenantPermissions // All permissions
+                'permissions' => $tenantPermissions, // All permissions
             ],
             [
                 'name' => 'team_admin',
                 'guard_name' => 'web',
                 'permissions' => $this->filterPermissions($tenantPermissions, [
-                    'exclude' => ['View:ViewLog'] // Only super admin can view logs
-                ])
+                    'exclude' => ['View:ViewLog'], // Only super admin can view logs
+                ]),
             ],
             [
                 'name' => 'team_manager',
                 'guard_name' => 'web',
                 'permissions' => $this->filterPermissions($tenantPermissions, [
-                    'resources' => ['Project', 'Task', 'User', 'EmailTemplate', 'EmailTemplateTheme','Role'],
+                    'resources' => ['Project', 'Task', 'User', 'EmailTemplate', 'EmailTemplateTheme', 'Role'],
                     'resource_methods' => [
                         'Project' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'replicate'],
                         'Task' => ['viewAny', 'view', 'create', 'update', 'delete', 'restore', 'replicate'],
@@ -52,7 +52,7 @@ class ShieldSeeder extends Seeder
                     'widgets' => ['MainOverviewStatsWidget', 'ProjectStatsWidget', 'TaskStatsWidget',
                         'ProjectProgressChartWidget', 'ProjectStatusChartWidget', 'TaskProgressChartWidget',
                         'TaskPriorityChartWidget', 'TeamPerformanceWidget', 'QuickSummaryWidget'],
-                ])
+                ]),
             ],
             [
                 'name' => 'team_member',
@@ -70,8 +70,8 @@ class ShieldSeeder extends Seeder
                     'widgets' => ['MainOverviewStatsWidget', 'ProjectStatsWidget', 'TaskStatsWidget',
                         'ProjectProgressChartWidget', 'ProjectStatusChartWidget', 'TaskProgressChartWidget',
                         'TaskPriorityChartWidget', 'QuickSummaryWidget'],
-                ])
-            ]
+                ]),
+            ],
         ];
 
         // Convert to JSON for the existing method
@@ -83,7 +83,7 @@ class ShieldSeeder extends Seeder
 
         $this->command->info('Shield Seeding Completed with Tenant Permissions.');
         $this->command->info('Created roles: super_admin, team_admin, team_manager, team_member');
-        $this->command->info('Total permissions discovered: ' . count($tenantPermissions));
+        $this->command->info('Total permissions discovered: '.count($tenantPermissions));
     }
 
     /**
@@ -96,8 +96,9 @@ class ShieldSeeder extends Seeder
         try {
             $panel = Filament::getPanel($panelId);
 
-            if (!$panel) {
+            if (! $panel) {
                 $this->command->warn("Panel '{$panelId}' not found. Using static permissions.");
+
                 return $this->getStaticPermissions();
             }
 
@@ -126,8 +127,9 @@ class ShieldSeeder extends Seeder
             }
 
         } catch (\Exception $e) {
-            $this->command->warn("Error discovering permissions: " . $e->getMessage());
-            $this->command->warn("Falling back to static permissions.");
+            $this->command->warn('Error discovering permissions: '.$e->getMessage());
+            $this->command->warn('Falling back to static permissions.');
+
             return $this->getStaticPermissions();
         }
 
@@ -145,13 +147,13 @@ class ShieldSeeder extends Seeder
         // Get resource paths from panel configuration
         // For tenant panel, resources are in app/Filament/Tenant/Resources
         $panelId = $panel->getId();
-        $resourcePath = match($panelId) {
+        $resourcePath = match ($panelId) {
             'tenant' => app_path('Filament/Tenant/Resources'),
             'admin' => app_path('Filament/Admin/Resources'),
-            default => app_path('Filament/' . ucfirst($panelId) . '/Resources'),
+            default => app_path('Filament/'.ucfirst($panelId).'/Resources'),
         };
 
-        if (!is_dir($resourcePath)) {
+        if (! is_dir($resourcePath)) {
             return $resources;
         }
 
@@ -164,7 +166,7 @@ class ShieldSeeder extends Seeder
             if ($file->isFile() && $file->getExtension() === 'php') {
                 $className = $this->getClassNameFromFile($file->getPathname());
                 if ($className && is_subclass_of($className, Resource::class)) {
-                    if (!in_array($className, $excluded)) {
+                    if (! in_array($className, $excluded)) {
                         $resources[] = $className;
                     }
                 }
@@ -184,13 +186,13 @@ class ShieldSeeder extends Seeder
 
         // Get page paths from panel configuration
         $panelId = $panel->getId();
-        $pagePath = match($panelId) {
+        $pagePath = match ($panelId) {
             'tenant' => app_path('Filament/Tenant/Pages'),
             'admin' => app_path('Filament/Admin/Pages'),
-            default => app_path('Filament/' . ucfirst($panelId) . '/Pages'),
+            default => app_path('Filament/'.ucfirst($panelId).'/Pages'),
         };
 
-        if (!is_dir($pagePath)) {
+        if (! is_dir($pagePath)) {
             return $pages;
         }
 
@@ -203,7 +205,7 @@ class ShieldSeeder extends Seeder
             if ($file->isFile() && $file->getExtension() === 'php') {
                 $className = $this->getClassNameFromFile($file->getPathname());
                 if ($className && is_subclass_of($className, Page::class)) {
-                    if (!in_array($className, $excluded)) {
+                    if (! in_array($className, $excluded)) {
                         $pages[] = $className;
                     }
                 }
@@ -223,13 +225,13 @@ class ShieldSeeder extends Seeder
 
         // Get widget paths from panel configuration
         $panelId = $panel->getId();
-        $widgetPath = match($panelId) {
+        $widgetPath = match ($panelId) {
             'tenant' => app_path('Filament/Tenant/Widgets'),
             'admin' => app_path('Filament/Admin/Widgets'),
-            default => app_path('Filament/' . ucfirst($panelId) . '/Widgets'),
+            default => app_path('Filament/'.ucfirst($panelId).'/Widgets'),
         };
 
-        if (!is_dir($widgetPath)) {
+        if (! is_dir($widgetPath)) {
             return $widgets;
         }
 
@@ -242,7 +244,7 @@ class ShieldSeeder extends Seeder
             if ($file->isFile() && $file->getExtension() === 'php') {
                 $className = $this->getClassNameFromFile($file->getPathname());
                 if ($className && is_subclass_of($className, Widget::class)) {
-                    if (!in_array($className, $excluded)) {
+                    if (! in_array($className, $excluded)) {
                         $widgets[] = $className;
                     }
                 }
@@ -250,10 +252,10 @@ class ShieldSeeder extends Seeder
         }
 
         // Also check for widgets in resource directories (like TimeTrackingWidget in Tasks)
-        $resourcePath = match($panelId) {
+        $resourcePath = match ($panelId) {
             'tenant' => app_path('Filament/Tenant/Resources'),
             'admin' => app_path('Filament/Admin/Resources'),
-            default => app_path('Filament/' . ucfirst($panelId) . '/Resources'),
+            default => app_path('Filament/'.ucfirst($panelId).'/Resources'),
         };
 
         if (is_dir($resourcePath)) {
@@ -268,7 +270,7 @@ class ShieldSeeder extends Seeder
                     if (strpos($path, '/Widgets/') !== false) {
                         $className = $this->getClassNameFromFile($path);
                         if ($className && is_subclass_of($className, Widget::class)) {
-                            if (!in_array($className, $excluded)) {
+                            if (! in_array($className, $excluded)) {
                                 $widgets[] = $className;
                             }
                         }
@@ -296,7 +298,7 @@ class ShieldSeeder extends Seeder
 
         // Extract class name
         if (preg_match('/class\s+(\w+)/', $content, $classMatch)) {
-            $className = $namespace . '\\' . $classMatch[1];
+            $className = $namespace.'\\'.$classMatch[1];
 
             // Verify class exists and is loadable
             if (class_exists($className)) {
@@ -339,7 +341,7 @@ class ShieldSeeder extends Seeder
 
         // Generate permission names
         foreach ($policyMethods as $method) {
-            $permissions[] = $this->formatPermissionName($method . ':' . $modelName);
+            $permissions[] = $this->formatPermissionName($method.':'.$modelName);
         }
 
         return $permissions;
@@ -359,7 +361,7 @@ class ShieldSeeder extends Seeder
         $prefix = config('filament-shield.pages.prefix', 'view');
 
         // Generate permission name
-        $permissions[] = $this->formatPermissionName($prefix . ':' . $pageName);
+        $permissions[] = $this->formatPermissionName($prefix.':'.$pageName);
 
         return $permissions;
     }
@@ -378,7 +380,7 @@ class ShieldSeeder extends Seeder
         $prefix = config('filament-shield.widgets.prefix', 'view');
 
         // Generate permission name
-        $permissions[] = $this->formatPermissionName($prefix . ':' . $widgetName);
+        $permissions[] = $this->formatPermissionName($prefix.':'.$widgetName);
 
         return $permissions;
     }
@@ -395,8 +397,8 @@ class ShieldSeeder extends Seeder
         $parts = explode($separator, $permission);
 
         // Apply case formatting
-        $formattedParts = array_map(function($part) use ($case) {
-            return match($case) {
+        $formattedParts = array_map(function ($part) use ($case) {
+            return match ($case) {
                 'pascal' => Str::studly($part),
                 'camel' => Str::camel($part),
                 'snake' => Str::snake($part),
@@ -429,7 +431,7 @@ class ShieldSeeder extends Seeder
             if (isset($config['resources']) && isset($config['resource_methods'])) {
                 foreach ($config['resources'] as $resource) {
                     foreach ($config['resource_methods'][$resource] ?? [] as $method) {
-                        $expectedPermission = $this->formatPermissionName($method . ':' . $resource);
+                        $expectedPermission = $this->formatPermissionName($method.':'.$resource);
                         if ($permission === $expectedPermission) {
                             $include = true;
                             break 2;
@@ -441,7 +443,7 @@ class ShieldSeeder extends Seeder
             // Check page permissions
             if (isset($config['pages'])) {
                 foreach ($config['pages'] as $page) {
-                    $expectedPermission = $this->formatPermissionName('view:' . $page);
+                    $expectedPermission = $this->formatPermissionName('view:'.$page);
                     if ($permission === $expectedPermission) {
                         $include = true;
                         break;
@@ -452,7 +454,7 @@ class ShieldSeeder extends Seeder
             // Check widget permissions
             if (isset($config['widgets'])) {
                 foreach ($config['widgets'] as $widget) {
-                    $expectedPermission = $this->formatPermissionName('view:' . $widget);
+                    $expectedPermission = $this->formatPermissionName('view:'.$widget);
                     if ($permission === $expectedPermission) {
                         $include = true;
                         break;
@@ -518,11 +520,8 @@ class ShieldSeeder extends Seeder
             'View:CouponStatsWidget', 'View:ProjectStatusChartWidget', 'View:TaskPriorityChartWidget',
             'View:TeamPerformanceWidget', 'View:QuickSummaryWidget',
 
-            // Theme Management
-            'View:ThemeManager', 'View:ThemesOverview',
-
             // Logs
-            'View:ViewLog'
+            'View:ViewLog',
         ];
     }
 

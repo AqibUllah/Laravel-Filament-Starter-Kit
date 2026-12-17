@@ -1,6 +1,23 @@
 <?php
 
+use App\Models\User;
 use Filament\Pages\Enums\SubNavigationPosition;
+use Visualbuilder\EmailTemplates\Blocks\Types\ButtonBlock;
+use Visualbuilder\EmailTemplates\Blocks\Types\CardBlock;
+use Visualbuilder\EmailTemplates\Blocks\Types\ColumnsBlock;
+use Visualbuilder\EmailTemplates\Blocks\Types\DividerBlock;
+use Visualbuilder\EmailTemplates\Blocks\Types\EventListBlock;
+use Visualbuilder\EmailTemplates\Blocks\Types\HeroBlock;
+use Visualbuilder\EmailTemplates\Blocks\Types\HeroTitleBlock;
+use Visualbuilder\EmailTemplates\Blocks\Types\ImageBlock;
+use Visualbuilder\EmailTemplates\Blocks\Types\LogoBlock;
+use Visualbuilder\EmailTemplates\Blocks\Types\MastheadBlock;
+use Visualbuilder\EmailTemplates\Blocks\Types\PullQuoteBlock;
+use Visualbuilder\EmailTemplates\Blocks\Types\RichTextBlock;
+use Visualbuilder\EmailTemplates\Blocks\Types\SavedBlock;
+use Visualbuilder\EmailTemplates\Blocks\Types\SocialLinksBlock;
+use Visualbuilder\EmailTemplates\Blocks\Types\SupportBlock;
+use Visualbuilder\EmailTemplates\Blocks\Types\TwoColumnBlock;
 use Visualbuilder\EmailTemplates\DefaultTokenHelper;
 
 return [
@@ -9,6 +26,38 @@ return [
      */
     'table_name' => 'vb_email_templates',
     'theme_table_name' => 'vb_email_templates_themes',
+    'blocks_table_name' => 'vb_email_blocks',
+
+    /**
+     * Flag-icon stylesheet
+     *
+     * The language picker uses `.flag-icon` classes (flag-icon-css). By default
+     * the package loads the stylesheet from a CDN. If you self-host flag icons,
+     * or have a strict Content-Security-Policy that disallows the CDN, set this
+     * to null/false to stop the package injecting it (and load your own), or
+     * point it at your own URL.
+     */
+    'flag_icon_stylesheet' => 'https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/css/flag-icon.min.css',
+
+    /**
+     * Multitenancy Support
+     *
+     * Enable this to allow tenants to have their own email templates
+     * while falling back to global (system) templates.
+     *
+     * tenant_model:              The tenant model class (e.g. App\Models\Team::class)
+     *                            If null, uses Filament::getTenantModel()
+     * tenant_foreign_key:        Column name on the templates/themes tables (e.g. 'team_id')
+     *                            If null, derived from the tenant model class name
+     * ownership_relationship:    Relationship name on EmailTemplate/Theme models (e.g. 'team')
+     *                            If null, derived from the tenant model class name
+     */
+    'multitenancy' => [
+        'enabled' => false,
+        'tenant_model' => null,
+        'tenant_foreign_key' => null,
+        'ownership_relationship' => null,
+    ],
 
     /**
      * Mail Classes will be generated into this directory
@@ -16,19 +65,24 @@ return [
     'mailable_directory' => 'Mail/Visualbuilder/EmailTemplates',
 
     /**
-     * If you want to use your own token helper replace this class
-     *  Eg create a file like this:-
+     * If you want to use your own token helper replace this class.
+     * Extend DefaultTokenHelper and either call parent::replaceTokens()
+     * (which strips the editor's vb-token badge spans for you) or, when
+     * fully reimplementing replaceTokens(), call $this->stripTokenBadges()
+     * FIRST - otherwise badge markup leaks into sent emails.
+     * See "Custom token helpers" in the README for a full example:
      *
-     *  namespace App\Helpers
+     *  namespace App\Helpers;
      *
-     *  use Visualbuilder\EmailTemplates\Contracts\TokenReplacementInterface;
+     *  use Visualbuilder\EmailTemplates\DefaultTokenHelper;
      *
-     *  class MyTokenHelper implements TokenReplacementInterface
+     *  class MyTokenHelper extends DefaultTokenHelper
      *  {
-     *      public function replaceTokens($content, $models)
-     *          {
-     *           // First, call the parent method if you want to retain and build upon its functionality
-     *              $content = parent::replaceTokens($content, $models);
+     *      public function replaceTokens(string $content, $models): string
+     *      {
+     *          $content = parent::replaceTokens($content, $models);
+     *
+     *          return str_replace('##customThing##', 'value', $content);
      *      }
      *  }
      */
@@ -64,6 +118,14 @@ return [
             'cluster' => false,
             'position' => SubNavigationPosition::Top,
         ],
+        'blocks' => [
+            'sort' => 15,
+            'label' => 'Email Blocks',
+            'icon' => 'heroicon-o-squares-2x2',
+            'group' => 'Content',
+            'cluster' => false,
+            'position' => SubNavigationPosition::Top,
+        ],
     ],
 
     // Email templates will be copied to resources/views/vendor/vb-email-templates/email
@@ -94,6 +156,39 @@ return [
 
     // Content Width in Pixels
     'content_width' => '600',
+
+    // Font stack used by the email block views
+    'font_family' => "'Lato', Helvetica, Arial, sans-serif",
+
+    /**
+     * Email blocks (block composer)
+     *
+     * block_types:       the block classes offered in the "Add block" menu, in order.
+     *                    Append your own EmailBlockDefinition classes here.
+     * block_images:      upload directory for block images
+     * block_images_disk: disk for block images; null uses filament.default_filesystem_disk,
+     *                    then 'public'. Must serve public URLs that mail clients can fetch.
+     */
+    'block_types' => [
+        RichTextBlock::class,
+        HeroBlock::class,
+        TwoColumnBlock::class,
+        ColumnsBlock::class,
+        ButtonBlock::class,
+        ImageBlock::class,
+        CardBlock::class,
+        PullQuoteBlock::class,
+        EventListBlock::class,
+        DividerBlock::class,
+        SavedBlock::class,
+        LogoBlock::class,
+        MastheadBlock::class,
+        HeroTitleBlock::class,
+        SupportBlock::class,
+        SocialLinksBlock::class,
+    ],
+    'block_images' => 'media/email-templates/blocks',
+    'block_images_disk' => null,
 
     // Contact details included in default email templates
     'customer-services' => [
@@ -127,7 +222,7 @@ return [
 
     // Notifiable Models who can receive emails
     'recipients' => [
-        App\Models\User::class,
+        User::class,
     ],
 
     /**
@@ -144,6 +239,47 @@ return [
 
     // Most built-in emails can be automatically sent with minimal setup,
     // except "request password reset" requires a function in the User's model.  See readme.md for details
+    /**
+     * Map token prefixes to model classes for email preview.
+     * The first record of each model will be loaded for token replacement.
+     * e.g. 'endUser' => \App\Models\EndUser::class,
+     */
+    'preview_models' => [],
+
+    /**
+     * Extra models to expose in the token catalogue (TokenRegistry) that
+     * powers the editor's Insert Token control. Recipients and
+     * preview_models are included automatically; use this for anything else.
+     * Attributes default to the model's fillable + appended attributes
+     * (minus hidden) — pass an explicit list to override.
+     *
+     * e.g. 'order' => \App\Models\Order::class,
+     *      'subscriber' => ['class' => \App\Models\Subscriber::class, 'attributes' => ['first_name', 'last_name'], 'label' => 'Subscriber'],
+     */
+    'token_models' => [],
+
+    /**
+     * Attributes never exposed in the token catalogue when deriving a
+     * model's attribute list, even if a model forgets to $hidden them.
+     * Shell wildcards are supported, e.g. '*_id' hides every foreign key.
+     * Explicit attribute lists (above) bypass this safety net.
+     */
+    'token_excluded_attributes' => [
+        'password',
+        'password_confirmation',
+        'remember_token',
+        'api_token',
+        'two_factor_secret',
+        'two_factor_recovery_codes',
+    ],
+
+    /**
+     * Static overrides for computed/URL tokens that can't come from a model.
+     * Applied before model-based token replacement in previews.
+     * e.g. 'order.edit_url' => 'https://example.com/orders/1/edit',
+     */
+    'preview_data' => [],
+
     'send_emails' => [
         'new_user_registered' => true,
         'verification' => true,
@@ -151,6 +287,17 @@ return [
         'login' => true,
         'password_reset_success' => true,
         'locked_out' => true,
+    ],
+
+    /**
+     * Automatic screenshots. When screenshot capture is configured on the plugin, saving a
+     * template or a theme queues a refresh of its screenshot that runs delay_minutes later.
+     * A further save in that time replaces the pending refresh, so quick edits produce one
+     * screenshot. Needs a queue that honours delays and a shared cache.
+     */
+    'screenshots' => [
+        'auto' => env('EMAIL_TEMPLATES_AUTO_SCREENSHOTS', true),
+        'delay_minutes' => 3,
     ],
 
 ];
