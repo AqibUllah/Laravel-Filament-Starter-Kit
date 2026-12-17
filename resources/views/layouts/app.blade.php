@@ -181,41 +181,41 @@
         </main>
 
         <!-- Footer -->
-        <footer id="about" class="bg-gray-900 text-gray-300 py-12">
+        <footer id="about" class="bg-slate-100 text-slate-600 py-12 dark:bg-gray-900 dark:text-gray-300">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid md:grid-cols-4 gap-8 mb-8">
                     <div>
-                        <h3 class="text-white font-bold text-lg mb-4">{{ config('app.name', 'SaaS Kit') }}</h3>
-                        <p class="text-gray-400">
+                        <h3 class="text-slate-900 dark:text-white font-bold text-lg mb-4">{{ config('app.name', 'SaaS Kit') }}</h3>
+                        <p class="text-slate-500 dark:text-gray-400">
                             A powerful multi-tenant SaaS starter kit built with Laravel and Filament.
                         </p>
                     </div>
                     <div>
-                        <h4 class="text-white font-semibold mb-4">Product</h4>
+                        <h4 class="text-slate-900 dark:text-white font-semibold mb-4">Product</h4>
                         <ul class="space-y-2">
-                            <li><a href="{{ route('home') }}#features" class="hover:text-white transition">Features</a></li>
-                            <li><a href="{{ route('home') }}#pricing" class="hover:text-white transition">Pricing</a></li>
-                            <li><a href="#" class="hover:text-white transition">Documentation</a></li>
+                            <li><a href="{{ route('home') }}#features" class="hover:text-slate-900 dark:hover:text-white transition">Features</a></li>
+                            <li><a href="{{ route('home') }}#pricing" class="hover:text-slate-900 dark:hover:text-white transition">Pricing</a></li>
+                            <li><a href="#" class="hover:text-slate-900 dark:hover:text-white transition">Documentation</a></li>
                         </ul>
                     </div>
                     <div>
-                        <h4 class="text-white font-semibold mb-4">Company</h4>
+                        <h4 class="text-slate-900 dark:text-white font-semibold mb-4">Company</h4>
                         <ul class="space-y-2">
-                            <li><a href="#about" class="hover:text-white transition">About</a></li>
-                            <li><a href="#" class="hover:text-white transition">Blog</a></li>
-                            <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                            <li><a href="#about" class="hover:text-slate-900 dark:hover:text-white transition">About</a></li>
+                            <li><a href="#" class="hover:text-slate-900 dark:hover:text-white transition">Blog</a></li>
+                            <li><a href="#" class="hover:text-slate-900 dark:hover:text-white transition">Contact</a></li>
                         </ul>
                     </div>
                     <div>
-                        <h4 class="text-white font-semibold mb-4">Legal</h4>
+                        <h4 class="text-slate-900 dark:text-white font-semibold mb-4">Legal</h4>
                         <ul class="space-y-2">
-                            <li><a href="#" class="hover:text-white transition">Privacy</a></li>
-                            <li><a href="#" class="hover:text-white transition">Terms</a></li>
-                            <li><a href="#" class="hover:text-white transition">Security</a></li>
+                            <li><a href="#" class="hover:text-slate-900 dark:hover:text-white transition">Privacy</a></li>
+                            <li><a href="#" class="hover:text-slate-900 dark:hover:text-white transition">Terms</a></li>
+                            <li><a href="#" class="hover:text-slate-900 dark:hover:text-white transition">Security</a></li>
                         </ul>
                     </div>
                 </div>
-                <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <div class="border-t border-slate-200 dark:border-gray-800 pt-8 text-center text-slate-500 dark:text-gray-400">
                     <p>&copy; {{ date('Y') }} {{ config('app.name', 'SaaS Kit') }}. All rights reserved.</p>
                 </div>
             </div>
