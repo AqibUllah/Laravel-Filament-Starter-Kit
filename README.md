@@ -10,7 +10,7 @@
 <p align="center">
   <img alt="PHP" src="https://img.shields.io/badge/PHP-^8.2-blue">
   <img alt="Laravel" src="https://img.shields.io/badge/Laravel-13-red">
-  <img alt="Filament" src="https://img.shields.io/badge/Filament-^4.x-orange">
+  <img alt="Filament" src="https://img.shields.io/badge/Filament-^5.x-orange">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
 </p>
 
