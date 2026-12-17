@@ -1,701 +1,486 @@
 @extends('layouts.app')
-@section('title','Home')
+@section('title', 'Home')
+
+@push('styles')
+    .hero-grid {
+        background-image:
+            linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+        background-size: 64px 64px;
+        -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
+        mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
+    }
+
+    @keyframes floaty {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-14px); }
+    }
+
+    .animate-floaty { animation: floaty 7s ease-in-out infinite; }
+    .animate-floaty-slow { animation: floaty 9s ease-in-out infinite; }
+@endpush
+
 @section('content')
 
-    <!-- Hero Section -->
-    <section class="pt-24 pb-12 md:pt-32 md:pb-20 gradient-bg relative overflow-hidden">
-        <div class="absolute inset-0 opacity-10">
-            <div class="absolute top-20 left-20 w-72 h-72 bg-white rounded-full blur-3xl"></div>
-            <div class="absolute bottom-20 right-20 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+    {{-- ================= HERO ================= --}}
+    <section class="relative overflow-hidden bg-[#070711] text-white">
+        <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+            <div class="hero-grid absolute inset-0"></div>
+            <div class="absolute -top-48 left-1/2 h-[38rem] w-[38rem] -translate-x-1/2 rounded-full bg-violet-600/30 blur-[150px]"></div>
+            <div class="absolute top-40 -left-32 h-96 w-96 rounded-full bg-fuchsia-600/20 blur-[130px]"></div>
+            <div class="absolute top-24 -right-32 h-96 w-96 rounded-full bg-cyan-500/20 blur-[130px]"></div>
         </div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center animate-fade-in-up">
-                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
-                    Powerful Multi-Tenant SaaS
-                    <span class="block mt-2">Starter Kit</span>
-                </h1>
-                <p class="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto">
-                    Built with Laravel & Filament. Manage teams, tasks, projects, and subscriptions with ease.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    @if (Route::has('register'))
-                        <a href="{{ route('register') }}" class="px-8 py-4 bg-white text-purple-600 rounded-lg font-semibold hover:bg-gray-100 transition shadow-lg">
-                            Start Free Trial
-                        </a>
-            @endif
-                    <a href="#features" class="px-8 py-4 bg-white/20 text-white rounded-lg font-semibold hover:bg-white/30 transition backdrop-blur-sm border border-white/30">
-                        Explore Features
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-white dark:from-gray-900 to-transparent"></div>
-    </section>
 
-    <!-- Tenant & Admin Panels Section -->
-    <section id="panels" class="section-padding bg-gray-50 dark:bg-gray-900/60">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">Built for Every Team Member</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                    A tailored experience for tenants managing their workspaces and administrators running the platform.
-                </p>
-            </div>
-            <div class="grid gap-10 lg:grid-cols-2">
-                <article class="bg-white dark:bg-gray-900 shadow-xl rounded-3xl overflow-hidden border border-gray-100 dark:border-gray-800 transition hover:-translate-y-1 hover:shadow-2xl">
-                    <div class="relative h-60 overflow-hidden">
-                        <img
-                            src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80"
-                            alt="Tenant dashboard preview"
-                            class="w-full h-full object-cover"
-                        >
-                        <div class="absolute inset-0 bg-gradient-to-t from-purple-900/60 to-transparent"></div>
-                        <div class="absolute bottom-4 left-4 px-3 py-1 bg-white/90 dark:bg-gray-900/90 text-purple-600 dark:text-purple-300 text-xs font-semibold rounded-full uppercase tracking-wide">
-                            Tenant Portal
-                        </div>
-                    </div>
-                    <div class="p-8 space-y-6">
-                        <div>
-                            <h3 class="text-2xl font-semibold mb-2">Tenant Workspace</h3>
-                            <p class="text-gray-600 dark:text-gray-400">
-                                Empower teams with a focused workspace. Manage projects, collaborate with members, and keep every task on track with intuitive tools built around productivity.
-                            </p>
-                        </div>
-                        <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
-                            <li class="flex items-center gap-3">
-                                <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-purple-100 text-purple-600 dark:bg-purple-900/40 dark:text-purple-300">✓</span>
-                                Seamless team switching and isolated data per tenant
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-purple-100 text-purple-600 dark:bg-purple-900/40 dark:text-purple-300">✓</span>
-                                Task, project, and member management in one place
-                            </li>
-                        </ul>
-                        <div class="flex flex-col sm:flex-row gap-3">
-                            <a
-                                href="{{ Route::has('filament.tenant.auth.login') ? route('filament.tenant.auth.login') : (Route::has('login') ? route('login') : '#') }}"
-                                class="flex-1 text-center px-6 py-3 rounded-lg font-semibold bg-purple-600 text-white hover:bg-purple-700 transition"
-                            >
-                                Access Tenant Portal
-                            </a>
-                            <a href="#features" class="flex-1 text-center px-6 py-3 rounded-lg font-semibold border border-purple-200 text-purple-600 hover:bg-purple-50 dark:border-purple-800 dark:text-purple-300 dark:hover:bg-purple-900/30 transition">
-                                Explore Features
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="bg-white dark:bg-gray-900 shadow-xl rounded-3xl overflow-hidden border border-gray-100 dark:border-gray-800 transition hover:-translate-y-1 hover:shadow-2xl">
-                    <div class="relative h-60 overflow-hidden">
-                        <img
-                            src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=1600&q=80"
-                            alt="Admin panel preview"
-                            class="w-full h-full object-cover"
-                        >
-                        <div class="absolute inset-0 bg-gradient-to-t from-indigo-900/60 to-transparent"></div>
-                        <div class="absolute bottom-4 left-4 px-3 py-1 bg-white/90 dark:bg-gray-900/90 text-indigo-600 dark:text-indigo-300 text-xs font-semibold rounded-full uppercase tracking-wide">
-                            Admin Panel
-                        </div>
-                    </div>
-                    <div class="p-8 space-y-6">
-                        <div>
-                            <h3 class="text-2xl font-semibold mb-2">Administrator Control Center</h3>
-                            <p class="text-gray-600 dark:text-gray-400">
-                                Oversee the entire platform with advanced insights. Configure plans, manage tenants, and monitor usage with streamlined administrative workflows.
-                            </p>
-                        </div>
-                        <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
-                            <li class="flex items-center gap-3">
-                                <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-indigo-100 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-300">✓</span>
-                                Real-time analytics across tenants and subscriptions
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-indigo-100 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-300">✓</span>
-                                Centralized billing, roles, and security management
-                            </li>
-                        </ul>
-                        <div class="flex flex-col sm:flex-row gap-3">
-                            <a
-                                href="{{ Route::has('filament.admin.auth.login') ? route('filament.admin.auth.login') : (Route::has('login') ? route('login') : '#') }}"
-                                class="flex-1 text-center px-6 py-3 rounded-lg font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition"
-                            >
-                                Go to Admin Panel
-                            </a>
-                            <a href="#pricing" class="flex-1 text-center px-6 py-3 rounded-lg font-semibold border border-indigo-200 text-indigo-600 hover:bg-indigo-50 dark:border-indigo-800 dark:text-indigo-300 dark:hover:bg-indigo-900/30 transition">
-                                View Plans
-                            </a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section id="features" class="section-padding bg-white dark:bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">Everything You Need to Build Your SaaS</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                    A comprehensive starter kit with all the essential features for your multi-tenant application
-                </p>
-            </div>
-
-            <!-- Teams Section -->
-            <div class="mb-20">
-                <div class="grid md:grid-cols-2 gap-12 items-center">
-                    <div class="animate-fade-in-up">
-                        <div class="inline-block px-4 py-2 bg-purple-100 dark:bg-purple-900/30 rounded-full text-purple-600 dark:text-purple-400 text-sm font-semibold mb-4">
-                            Multi-Tenant Architecture
-                        </div>
-                        <h3 class="text-3xl font-bold mb-4">Team Management</h3>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-lg">
-                            Create and manage multiple teams with isolated workspaces. Each team has its own projects, tasks, and members. Switch between teams seamlessly with our intuitive team switcher.
-                        </p>
-                        <ul class="space-y-3">
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Isolated team workspaces</span>
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Easy team switching</span>
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Team-specific domains</span>
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Team branding & logos</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="relative">
-                        <div class="bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl p-8 shadow-2xl transform rotate-3 hover:rotate-0 transition-transform">
-                            <div class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-lg">
-                                <div class="flex items-center mb-4">
-                                    <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center mr-4">
-                                        <svg class="w-6 h-6 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <h4 class="font-semibold text-lg">Design Team</h4>
-                                        <p class="text-sm text-gray-500">5 members</p>
-                                    </div>
-                                </div>
-                                <div class="space-y-2">
-                                    <div class="flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-700 rounded">
-                                        <span class="text-sm">Active Projects</span>
-                                        <span class="font-semibold">12</span>
-                                    </div>
-                                    <div class="flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-700 rounded">
-                                        <span class="text-sm">Tasks</span>
-                                        <span class="font-semibold">48</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Members Section -->
-            <div class="mb-20">
-                <div class="grid md:grid-cols-2 gap-12 items-center">
-                    <div class="order-2 md:order-1 relative">
-                        <div class="bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl p-8 shadow-2xl transform -rotate-3 hover:rotate-0 transition-transform">
-                            <div class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-lg">
-                                <h4 class="font-semibold text-lg mb-4">Team Members</h4>
-                                <div class="space-y-3">
-                                    <div class="flex items-center">
-                                        <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mr-3">
-                                            <span class="text-blue-600 dark:text-blue-400 font-semibold">JD</span>
-                                        </div>
-                                        <div class="flex-1">
-                                            <p class="font-medium">John Doe</p>
-                                            <p class="text-sm text-gray-500">Admin</p>
-                                        </div>
-                                        <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400 text-xs rounded-full">Active</span>
-                                    </div>
-                                    <div class="flex items-center">
-                                        <div class="w-10 h-10 bg-pink-100 dark:bg-pink-900 rounded-full flex items-center justify-center mr-3">
-                                            <span class="text-pink-600 dark:text-pink-400 font-semibold">JS</span>
-                                        </div>
-                                        <div class="flex-1">
-                                            <p class="font-medium">Jane Smith</p>
-                                            <p class="text-sm text-gray-500">Member</p>
-                                        </div>
-                                        <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400 text-xs rounded-full">Active</span>
-                                    </div>
-                                    <div class="flex items-center">
-                                        <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mr-3">
-                                            <span class="text-purple-600 dark:text-purple-400 font-semibold">MJ</span>
-                                        </div>
-                                        <div class="flex-1">
-                                            <p class="font-medium">Mike Johnson</p>
-                                            <p class="text-sm text-gray-500">Member</p>
-                                        </div>
-                                        <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 text-xs rounded-full">Away</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="order-1 md:order-2 animate-fade-in-up">
-                        <div class="inline-block px-4 py-2 bg-blue-100 dark:bg-blue-900/30 rounded-full text-blue-600 dark:text-blue-400 text-sm font-semibold mb-4">
-                            User Management
-                        </div>
-                        <h3 class="text-3xl font-bold mb-4">Members & Permissions</h3>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-lg">
-                            Invite team members, assign roles, and manage permissions with fine-grained access control. Built-in support for Spatie Laravel Permission with team-aware roles.
-                        </p>
-                        <ul class="space-y-3">
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Role-based access control</span>
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Team invitation system</span>
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Custom permission management</span>
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>User activity tracking</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tasks Section -->
-            <div class="mb-20">
-                <div class="grid md:grid-cols-2 gap-12 items-center">
-                    <div class="animate-fade-in-up">
-                        <div class="inline-block px-4 py-2 bg-green-100 dark:bg-green-900/30 rounded-full text-green-600 dark:text-green-400 text-sm font-semibold mb-4">
-                            Task Management
-                        </div>
-                        <h3 class="text-3xl font-bold mb-4">Powerful Task Tracking</h3>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-lg">
-                            Organize your work with comprehensive task management. Assign tasks, set priorities, track progress, and manage deadlines all in one place.
-                        </p>
-                        <ul class="space-y-3">
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Priority levels (High, Medium, Low)</span>
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Status tracking (Pending, In Progress, Completed)</span>
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Time tracking (estimated & actual hours)</span>
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Task assignment notifications</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="relative">
-                        <div class="bg-gradient-to-br from-green-500 to-emerald-500 rounded-2xl p-8 shadow-2xl transform rotate-3 hover:rotate-0 transition-transform">
-                            <div class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-lg">
-                                <h4 class="font-semibold text-lg mb-4">Tasks</h4>
-                                <div class="space-y-3">
-                                    <div class="p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border-l-4 border-green-500">
-                                        <div class="flex items-center justify-between mb-1">
-                                            <span class="font-medium">Design Landing Page</span>
-                                            <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400 text-xs rounded">High</span>
-                                        </div>
-                                        <p class="text-sm text-gray-500">Due: Dec 15, 2024</p>
-                                        <div class="mt-2 flex items-center">
-                                            <div class="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-2">
-                                                <div class="bg-green-500 h-2 rounded-full" style="width: 75%"></div>
-                                            </div>
-                                            <span class="ml-2 text-xs text-gray-500">75%</span>
-                                        </div>
-                                    </div>
-                                    <div class="p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border-l-4 border-blue-500">
-                                        <div class="flex items-center justify-between mb-1">
-                                            <span class="font-medium">API Integration</span>
-                                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400 text-xs rounded">Medium</span>
-                                        </div>
-                                        <p class="text-sm text-gray-500">Due: Dec 20, 2024</p>
-                                        <div class="mt-2 flex items-center">
-                                            <div class="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-2">
-                                                <div class="bg-blue-500 h-2 rounded-full" style="width: 45%"></div>
-                                            </div>
-                                            <span class="ml-2 text-xs text-gray-500">45%</span>
-                                        </div>
-                                    </div>
-                                    <div class="p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border-l-4 border-purple-500">
-                                        <div class="flex items-center justify-between mb-1">
-                                            <span class="font-medium">Code Review</span>
-                                            <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900 text-purple-600 dark:text-purple-400 text-xs rounded">Low</span>
-                                        </div>
-                                        <p class="text-sm text-gray-500">Due: Dec 18, 2024</p>
-                                        <div class="mt-2 flex items-center">
-                                            <div class="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-2">
-                                                <div class="bg-purple-500 h-2 rounded-full" style="width: 90%"></div>
-                                            </div>
-                                            <span class="ml-2 text-xs text-gray-500">90%</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Projects Section -->
-            <div class="mb-20">
-                <div class="grid md:grid-cols-2 gap-12 items-center">
-                    <div class="order-2 md:order-1 relative">
-                        <div class="bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl p-8 shadow-2xl transform -rotate-3 hover:rotate-0 transition-transform">
-                            <div class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-lg">
-                                <h4 class="font-semibold text-lg mb-4">Active Projects</h4>
-                                <div class="space-y-4">
-                                    <div>
-                                        <div class="flex items-center justify-between mb-2">
-                                            <span class="font-medium">Website Redesign</span>
-                                            <span class="text-sm text-gray-500">75%</span>
-                                        </div>
-                                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                                            <div class="bg-orange-500 h-2 rounded-full" style="width: 75%"></div>
-                                        </div>
-                                        <p class="text-xs text-gray-500 mt-1">Due: Jan 15, 2025</p>
-                                    </div>
-                                    <div>
-                                        <div class="flex items-center justify-between mb-2">
-                                            <span class="font-medium">Mobile App</span>
-                                            <span class="text-sm text-gray-500">45%</span>
-                                        </div>
-                                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                                            <div class="bg-orange-500 h-2 rounded-full" style="width: 45%"></div>
-                                        </div>
-                                        <p class="text-xs text-gray-500 mt-1">Due: Feb 20, 2025</p>
-                                    </div>
-                                    <div>
-                                        <div class="flex items-center justify-between mb-2">
-                                            <span class="font-medium">E-commerce Platform</span>
-                                            <span class="text-sm text-gray-500">90%</span>
-                                        </div>
-                                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                                            <div class="bg-orange-500 h-2 rounded-full" style="width: 90%"></div>
-                                        </div>
-                                        <p class="text-xs text-gray-500 mt-1">Due: Dec 30, 2024</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="order-1 md:order-2 animate-fade-in-up">
-                        <div class="inline-block px-4 py-2 bg-orange-100 dark:bg-orange-900/30 rounded-full text-orange-600 dark:text-orange-400 text-sm font-semibold mb-4">
-                            Project Management
-                        </div>
-                        <h3 class="text-3xl font-bold mb-4">Complete Project Control</h3>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-lg">
-                            Manage complex projects with ease. Track progress, budgets, timelines, and team assignments. Get comprehensive insights into project performance.
-                        </p>
-                        <ul class="space-y-3">
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Project status tracking</span>
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Budget & time tracking</span>
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Client information management</span>
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Progress visualization</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Dashboards Section -->
-            <div class="mb-20">
-                <div class="grid md:grid-cols-2 gap-12 items-center">
-                    <div class="animate-fade-in-up">
-                        <div class="inline-block px-4 py-2 bg-indigo-100 dark:bg-indigo-900/30 rounded-full text-indigo-600 dark:text-indigo-400 text-sm font-semibold mb-4">
-                            Analytics & Insights
-                        </div>
-                        <h3 class="text-3xl font-bold mb-4">Comprehensive Dashboards</h3>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-lg">
-                            Get real-time insights into your projects, tasks, and team performance with beautiful, interactive dashboards. Track metrics, analyze trends, and make data-driven decisions.
-                        </p>
-                        <ul class="space-y-3">
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Project dashboard with charts</span>
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Task analytics & statistics</span>
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Plan usage tracking</span>
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Real-time metrics & widgets</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="relative">
-                        <div class="bg-gradient-to-br from-indigo-500 to-purple-500 rounded-2xl p-8 shadow-2xl transform rotate-3 hover:rotate-0 transition-transform">
-                            <div class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-lg">
-                                <h4 class="font-semibold text-lg mb-4">Dashboard Overview</h4>
-                                <div class="grid grid-cols-2 gap-4 mb-4">
-                                    <div class="bg-indigo-50 dark:bg-indigo-900/30 p-4 rounded-lg">
-                                        <p class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">24</p>
-                                        <p class="text-sm text-gray-600 dark:text-gray-400">Projects</p>
-                                    </div>
-                                    <div class="bg-purple-50 dark:bg-purple-900/30 p-4 rounded-lg">
-                                        <p class="text-2xl font-bold text-purple-600 dark:text-purple-400">156</p>
-                                        <p class="text-sm text-gray-600 dark:text-gray-400">Tasks</p>
-                                    </div>
-                                    <div class="bg-green-50 dark:bg-green-900/30 p-4 rounded-lg">
-                                        <p class="text-2xl font-bold text-green-600 dark:text-green-400">12</p>
-                                        <p class="text-sm text-gray-600 dark:text-gray-400">Members</p>
-                                    </div>
-                                    <div class="bg-orange-50 dark:bg-orange-900/30 p-4 rounded-lg">
-                                        <p class="text-2xl font-bold text-orange-600 dark:text-orange-400">68%</p>
-                                        <p class="text-sm text-gray-600 dark:text-gray-400">Complete</p>
-                                    </div>
-                                </div>
-                                <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
-                                    <p class="text-sm font-medium mb-2">Progress Chart</p>
-                                    <div class="space-y-2">
-                                        <div class="flex items-center">
-                                            <span class="text-xs w-20">This Week</span>
-                                            <div class="flex-1 bg-gray-200 dark:bg-gray-600 rounded-full h-2">
-                                                <div class="bg-indigo-500 h-2 rounded-full" style="width: 75%"></div>
-                                            </div>
-                                        </div>
-                                        <div class="flex items-center">
-                                            <span class="text-xs w-20">This Month</span>
-                                            <div class="flex-1 bg-gray-200 dark:bg-gray-600 rounded-full h-2">
-                                                <div class="bg-purple-500 h-2 rounded-full" style="width: 60%"></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Plans Section -->
-            <div class="mb-20">
-                <div class="grid md:grid-cols-2 gap-12 items-center">
-                    <div class="order-2 md:order-1 relative">
-                        <div class="bg-gradient-to-br from-pink-500 to-rose-500 rounded-2xl p-8 shadow-2xl transform -rotate-3 hover:rotate-0 transition-transform">
-                            <div class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-lg">
-                                <h4 class="font-semibold text-lg mb-4">Subscription Plans</h4>
-                                <div class="space-y-4">
-                                    <div class="border-2 border-pink-500 rounded-lg p-4">
-                                        <div class="flex items-center justify-between mb-2">
-                                            <span class="font-bold text-lg">Pro Plan</span>
-                                            <span class="px-3 py-1 bg-pink-100 dark:bg-pink-900 text-pink-600 dark:text-pink-400 text-xs rounded-full">Active</span>
-                                        </div>
-                                        <p class="text-2xl font-bold mb-1">$49<span class="text-sm text-gray-500">/mo</span></p>
-                                        <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1 mt-3">
-                                            <li>✓ Unlimited projects</li>
-                                            <li>✓ 50 team members</li>
-                                            <li>✓ Advanced analytics</li>
-                                            <li>✓ Priority support</li>
-                                        </ul>
-                                    </div>
-                                    <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
-                                        <div class="flex items-center justify-between mb-2">
-                                            <span class="font-semibold">Basic Plan</span>
-                                            <span class="text-xs text-gray-500">Available</span>
-                                        </div>
-                                        <p class="text-xl font-bold mb-1">$19<span class="text-sm text-gray-500">/mo</span></p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="order-1 md:order-2 animate-fade-in-up">
-                        <div class="inline-block px-4 py-2 bg-pink-100 dark:bg-pink-900/30 rounded-full text-pink-600 dark:text-pink-400 text-sm font-semibold mb-4">
-                            Subscription Management
-                        </div>
-                        <h3 class="text-3xl font-bold mb-4">Flexible Plans & Subscriptions</h3>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-lg">
-                            Integrated billing system with Stripe support. Create custom plans, manage subscriptions, track usage, and handle feature limits. Perfect for SaaS applications.
-                        </p>
-                        <ul class="space-y-3">
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Stripe payment integration</span>
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Customizable pricing plans</span>
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Feature-based limits</span>
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                <span>Trial periods & coupons</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Pricing Section -->
-    @if(isset($plans))
-        <section id="pricing" class="section-padding bg-gray-50 dark:bg-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">Simple, Transparent Pricing</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                    Choose the plan that fits your needs. All plans include a free trial.
-                </p>
-            </div>
-            <div class="grid md:grid-cols-3 gap-8 items-stretch">
-                @foreach($plans as $plan)
-                <!-- Pro Plan -->
-                <div class="relative group h-full">
-                    <div class="pointer-events-none absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-70 transition-opacity duration-500 blur-3xl {{ $plan->is_featured ? 'bg-gradient-to-br from-purple-500/30 via-fuchsia-400/25 to-purple-600/20' : 'bg-gradient-to-br from-gray-400/20 via-purple-300/20 to-gray-200/10 dark:from-purple-900/20 dark:via-indigo-800/20 dark:to-purple-900/10' }}"></div>
-                    <div class="relative flex h-full flex-col bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-[0_40px_120px_-40px_rgba(79,70,229,0.35)] dark:shadow-[0_40px_120px_-50px_rgba(79,70,229,0.45)] border border-gray-100 dark:border-gray-800 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_45px_140px_-40px_rgba(99,102,241,0.45)] dark:hover:shadow-[0_45px_140px_-45px_rgba(129,140,248,0.55)] hover:border-purple-200 dark:hover:border-purple-500 {{  $plan->is_featured ? 'border-2 border-purple-500 shadow-[0_45px_140px_-35px_rgba(124,58,237,0.55)] scale-105 hover:border-purple-400 dark:hover:border-purple-400' : '' }}">
-                        @if($plan->is_featured)
-                            <div class="absolute top-0 right-0 bg-purple-500 text-white px-4 py-1 rounded-bl-lg rounded-tr-2xl text-sm font-semibold">
-                                Most Popular
-                            </div>
-                        @endif
-                        <h3 class="text-2xl font-bold mb-2">{{ $plan->name }}</h3>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6">{{ $plan->description }}</p>
-                        <div class="mb-6">
-                            <span class="text-4xl font-bold">${{ $plan->price }}</span>
-                            <span class="text-gray-600 dark:text-gray-400">/{{ $plan->interval }}</span>
-                        </div>
-                        <ul class="space-y-3 mb-8 flex-1">
-                            @foreach(json_decode($plan->features) as $feature)
-                                <li class="flex items-center">
-                                    <span class="text-sm flex justify-between w-full">
-
-                                    <span>{{ $feature->name }}</span>
-                                    @if(is_bool($feature->value))
-                                        @if (is_bool($feature->value) && $feature->value)
-                                            <x-heroicon-o-check-circle class="h-5 w-5 text-success-500" />
-                                        @else
-                                            <x-heroicon-o-x-circle class="h-5 w-5 text-danger-500" />
-                                        @endif
-                                    @else
-                                        {{ $feature->value }}
-                                    @endif
-                                    </span>
-                                </li>
-                            @endforeach
-                        </ul>
-                        <a href="{{ Route::has('filament.tenant.auth.register') ? route('filament.tenant.auth.register') : '#' }}" class="block w-full text-center dark:text-gray-800 px-6 py-3 rounded-lg font-semibold transition duration-300 {{ $plan->is_featured ? 'bg-purple-600 text-white dark:hover:text-gray-200 group-hover:bg-purple-700' : 'bg-gray-200 text-gray-700 group-hover:bg-purple-100 group-hover:text-purple-600' }}">
-                            Get Started
-                        </a>
-                    </div>
-                </div>
-                @endforeach
-
-            </div>
-        </div>
-    </section>
-    @endif
-    <!-- CTA Section -->
-    <section class="section-padding gradient-bg-2 relative overflow-hidden">
-        <div class="absolute inset-0 opacity-10">
-            <div class="absolute top-20 left-20 w-72 h-72 bg-white rounded-full blur-3xl"></div>
-            <div class="absolute bottom-20 right-20 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-        </div>
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
-                Ready to Build Your SaaS?
-            </h2>
-            <p class="text-xl text-white/90 mb-8">
-                Start your free trial today. No credit card required.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                @if (Route::has('register'))
-                    <a href="{{ route('register') }}" class="px-8 py-4 bg-white text-pink-600 rounded-lg font-semibold hover:bg-gray-100 transition shadow-lg">
-                        Start Free Trial
-                    </a>
-        @endif
-                <a href="#features" class="px-8 py-4 bg-white/20 text-white rounded-lg font-semibold hover:bg-white/30 transition backdrop-blur-sm border border-white/30">
-                    Learn More
+        <div class="relative mx-auto max-w-7xl px-4 pb-16 pt-32 sm:px-6 sm:pt-40 lg:px-8 lg:pb-24">
+            <div class="mx-auto max-w-4xl text-center">
+                <a href="#features" class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/70 backdrop-blur transition hover:border-white/20 hover:text-white">
+                    <span class="relative flex h-2 w-2">
+                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+                    </span>
+                    Laravel 12 &middot; Filament 4 &middot; Multi-Tenant
+                    <x-heroicon-o-arrow-right class="h-3.5 w-3.5" />
                 </a>
+
+                <h1 class="mt-8 text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-7xl">
+                    The complete
+                    <span class="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-300 bg-clip-text text-transparent">multi-tenant SaaS</span>
+                    starter kit
+                </h1>
+
+                <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/60 sm:text-lg">
+                    Ship a production-ready SaaS on Laravel &amp; Filament. Teams, roles, projects, tasks, subscriptions and a marketplace all wired up, tested and ready to make your own.
+                </p>
+
+                <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                    @if (Route::has('register'))
+                        <a href="{{ route('register') }}" class="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm font-semibold text-slate-900 shadow-lg shadow-violet-900/30 transition hover:bg-slate-100 sm:w-auto">
+                            Start free trial
+                            <x-heroicon-o-arrow-right class="h-4 w-4 transition group-hover:translate-x-0.5" />
+                        </a>
+                    @endif
+                    <a href="#panels" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10 sm:w-auto">
+                        Explore the panels
+                    </a>
+                </div>
+
+                <div class="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/45">
+                    <span class="inline-flex items-center gap-1.5">
+                        <x-heroicon-o-check class="h-4 w-4 text-emerald-400" />
+                        No credit card required
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <x-heroicon-o-check class="h-4 w-4 text-emerald-400" />
+                        Self-hosted &amp; open source
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <x-heroicon-o-check class="h-4 w-4 text-emerald-400" />
+                        Cancel anytime
+                    </span>
+                </div>
+            </div>
+
+            {{-- Dashboard mockup --}}
+            <div class="relative mt-16 lg:mt-20">
+                <div class="pointer-events-none absolute -inset-x-10 -top-10 bottom-8 rounded-[3rem] bg-gradient-to-r from-violet-600/30 via-fuchsia-600/20 to-cyan-500/20 blur-3xl" aria-hidden="true"></div>
+
+                <div class="relative mx-auto max-w-6xl">
+                    {{-- Floating stat: top right --}}
+                    <div class="absolute -right-6 top-24 z-20 hidden w-56 animate-floaty rounded-2xl border border-white/10 bg-[#0d0d1a]/90 p-4 shadow-2xl backdrop-blur-xl xl:block">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-white/60">Task efficiency</span>
+                            <x-heroicon-o-arrow-trending-up class="h-4 w-4 text-emerald-400" />
+                        </div>
+                        <p class="mt-1 text-2xl font-bold">107.2%</p>
+                        <p class="text-xs text-emerald-400">Actual vs estimated time</p>
+                    </div>
+
+                    {{-- Floating stat: bottom left --}}
+                    <div class="absolute -left-6 bottom-16 z-20 hidden w-52 animate-floaty-slow rounded-2xl border border-white/10 bg-[#0d0d1a]/90 p-4 shadow-2xl backdrop-blur-xl xl:block">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-white/60">Active projects</span>
+                            <span class="flex h-2 w-2 rounded-full bg-amber-400"></span>
+                        </div>
+                        <p class="mt-1 text-2xl font-bold">19</p>
+                        <p class="text-xs text-amber-400">Currently in progress</p>
+                    </div>
+
+                    {{-- Browser frame --}}
+                    <div class="relative rounded-2xl border border-white/10 bg-white/[0.04] p-1.5 shadow-[0_50px_140px_-30px_rgba(88,28,135,0.85)] ring-1 ring-white/10 backdrop-blur">
+                        <div class="flex items-center gap-2 px-3 py-2">
+                            <span class="h-3 w-3 rounded-full bg-[#ff5f57]"></span>
+                            <span class="h-3 w-3 rounded-full bg-[#febc2e]"></span>
+                            <span class="h-3 w-3 rounded-full bg-[#28c840]"></span>
+                            <div class="mx-auto hidden items-center gap-1.5 rounded-md bg-white/5 px-3 py-1 text-[11px] text-white/50 sm:flex">
+                                <x-heroicon-o-lock-closed class="h-3 w-3" />
+                                app.yoursaas.test/dashboard
+                            </div>
+                            <span class="hidden w-12 sm:block"></span>
+                        </div>
+
+                        <div class="overflow-hidden rounded-xl border border-white/10 bg-[#0b0b14]">
+                            <img
+                                src="{{ asset('images/tenant-dashboard.png') }}"
+                                alt="Tenant dashboard preview"
+                                class="hidden w-full dark:block"
+                                loading="eager"
+                            >
+                            <img
+                                src="{{ asset('images/tenant-dashboard-light.png') }}"
+                                alt="Tenant dashboard preview"
+                                class="block w-full dark:hidden"
+                                loading="eager"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- ================= STATS STRIP ================= --}}
+    <section class="bg-[#070711] text-white">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 lg:grid-cols-4">
+                <div class="bg-[#070711] p-6 sm:p-8">
+                    <p class="text-3xl font-bold">2</p>
+                    <p class="mt-1 text-sm font-medium text-white/80">Purpose-built panels</p>
+                    <p class="mt-1 text-xs text-white/40">Tenant workspace &amp; admin center</p>
+                </div>
+                <div class="bg-[#070711] p-6 sm:p-8">
+                    <p class="text-3xl font-bold">6+</p>
+                    <p class="mt-1 text-sm font-medium text-white/80">Core modules</p>
+                    <p class="mt-1 text-xs text-white/40">Teams, projects, tasks, billing &amp; more</p>
+                </div>
+                <div class="bg-[#070711] p-6 sm:p-8">
+                    <p class="text-3xl font-bold">Stripe</p>
+                    <p class="mt-1 text-sm font-medium text-white/80">Billing built in</p>
+                    <p class="mt-1 text-xs text-white/40">Plans, subscriptions, trials &amp; coupons</p>
+                </div>
+                <div class="bg-[#070711] p-6 sm:p-8">
+                    <p class="text-3xl font-bold">100%</p>
+                    <p class="mt-1 text-sm font-medium text-white/80">Laravel &amp; Filament</p>
+                    <p class="mt-1 text-xs text-white/40">Typed, tested and easy to extend</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-3 py-10">
+                <span class="text-xs uppercase tracking-widest text-white/30">Powered by</span>
+                @foreach (['Laravel 12', 'Filament 4', 'Livewire 3', 'Tailwind 4', 'Stripe', 'Pest'] as $tech)
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-white/60">{{ $tech }}</span>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- ================= FEATURES (BENTO) ================= --}}
+    <section id="features" class="bg-slate-50 py-24 dark:bg-slate-950">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mx-auto max-w-2xl text-center">
+                <span class="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-violet-600 dark:border-violet-400/20 dark:bg-violet-500/10 dark:text-violet-300">
+                    <x-heroicon-o-sparkles class="h-4 w-4" />
+                    Everything included
+                </span>
+                <h2 class="mt-5 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+                    One platform, every workflow
+                </h2>
+                <p class="mt-4 text-lg text-slate-600 dark:text-slate-400">
+                    Stop gluing packages together. The essentials of a modern SaaS are already built, wired and waiting for your product.
+                </p>
+            </div>
+
+            <div class="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {{-- Large: Multi-tenant --}}
+                <div class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-span-2 dark:border-white/10 dark:bg-white/[0.03]">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-100 text-violet-600 ring-1 ring-violet-200/60 dark:bg-violet-500/10 dark:text-violet-300 dark:ring-violet-400/20">
+                        <x-heroicon-o-building-storefront class="h-6 w-6" />
+                    </div>
+                    <h3 class="mt-5 text-xl font-semibold text-slate-900 dark:text-white">Multi-tenant by design</h3>
+                    <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                        Every team gets an isolated workspace with its own members, projects and data. Switch between tenants in a click &mdash; no leakage, no guesswork.
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        @foreach (['Design Team', 'Marketing', 'Engineering'] as $i => $team)
+                            <span class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
+                                <span class="flex h-5 w-5 items-center justify-center rounded-md bg-gradient-to-br {{ $i === 0 ? 'from-violet-500 to-fuchsia-500' : ($i === 1 ? 'from-cyan-500 to-blue-500' : 'from-emerald-500 to-teal-500') }} text-[10px] font-bold text-white">
+                                    {{ strtoupper(substr($team, 0, 1)) }}
+                                </span>
+                                {{ $team }}
+                            </span>
+                        @endforeach
+                    </div>
+                </div>
+
+                {{-- Roles --}}
+                <div class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-white/[0.03]">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-fuchsia-100 text-fuchsia-600 ring-1 ring-fuchsia-200/60 dark:bg-fuchsia-500/10 dark:text-fuchsia-300 dark:ring-fuchsia-400/20">
+                        <x-heroicon-o-shield-check class="h-6 w-6" />
+                    </div>
+                    <h3 class="mt-5 text-xl font-semibold text-slate-900 dark:text-white">Roles &amp; permissions</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                        Invite members, assign roles and control access with team-aware permissions.
+                    </p>
+                </div>
+
+                {{-- Projects --}}
+                <div class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-white/[0.03]">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-100 text-cyan-600 ring-1 ring-cyan-200/60 dark:bg-cyan-500/10 dark:text-cyan-300 dark:ring-cyan-400/20">
+                        <x-heroicon-o-clipboard-document-check class="h-6 w-6" />
+                    </div>
+                    <h3 class="mt-5 text-xl font-semibold text-slate-900 dark:text-white">Projects &amp; tasks</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                        Priorities, statuses, deadlines and time tracking &mdash; organised in one place.
+                    </p>
+                </div>
+
+                {{-- Billing --}}
+                <div class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-white/[0.03]">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 ring-1 ring-emerald-200/60 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-400/20">
+                        <x-heroicon-o-credit-card class="h-6 w-6" />
+                    </div>
+                    <h3 class="mt-5 text-xl font-semibold text-slate-900 dark:text-white">Billing &amp; subscriptions</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                        Stripe-ready plans, trials, coupons and usage limits out of the box.
+                    </p>
+                </div>
+
+                {{-- Marketplace --}}
+                <div class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-white/[0.03]">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-100 text-amber-600 ring-1 ring-amber-200/60 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-400/20">
+                        <x-heroicon-o-building-storefront class="h-6 w-6" />
+                    </div>
+                    <h3 class="mt-5 text-xl font-semibold text-slate-900 dark:text-white">Marketplace</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                        A storefront with products, carts, checkout and orders included.
+                    </p>
+                </div>
+
+                {{-- Wide: Analytics --}}
+                <div class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-span-3 dark:border-white/10 dark:bg-white/[0.03]">
+                    <div class="grid items-center gap-8 lg:grid-cols-2">
+                        <div>
+                            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600 ring-1 ring-indigo-200/60 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-400/20">
+                                <x-heroicon-o-chart-bar class="h-6 w-6" />
+                            </div>
+                            <h3 class="mt-5 text-xl font-semibold text-slate-900 dark:text-white">Analytics that matter</h3>
+                            <p class="mt-2 max-w-lg text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                                Beautiful, interactive dashboards for projects, tasks and team performance. Track efficiency, completion rates and plan usage in real time.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            @foreach ([['Active projects', '19', 'text-violet-600 dark:text-violet-300', 'bg-violet-50 dark:bg-violet-500/10'], ['Completion rate', '30.9%', 'text-emerald-600 dark:text-emerald-300', 'bg-emerald-50 dark:bg-emerald-500/10'], ['Task efficiency', '107.2%', 'text-cyan-600 dark:text-cyan-300', 'bg-cyan-50 dark:bg-cyan-500/10'], ['Pending tasks', '21', 'text-amber-600 dark:text-amber-300', 'bg-amber-50 dark:bg-amber-500/10']] as $stat)
+                                <div class="rounded-2xl {{ $stat[3] }} p-4">
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">{{ $stat[0] }}</p>
+                                    <p class="mt-1 text-2xl font-bold {{ $stat[2] }}">{{ $stat[1] }}</p>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- ================= PANELS ================= --}}
+    <section id="panels" class="relative overflow-hidden bg-[#070711] py-24 text-white">
+        <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+            <div class="absolute left-1/4 top-0 h-96 w-96 rounded-full bg-violet-600/20 blur-[130px]"></div>
+            <div class="absolute bottom-0 right-1/4 h-96 w-96 rounded-full bg-cyan-500/15 blur-[130px]"></div>
+        </div>
+
+        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mx-auto max-w-2xl text-center">
+                <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-white/60">
+                    <x-heroicon-o-squares-2x2 class="h-4 w-4" />
+                    Two experiences
+                </span>
+                <h2 class="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">
+                    Two panels. One seamless platform.
+                </h2>
+                <p class="mt-4 text-lg text-white/60">
+                    A focused workspace for your tenants and a powerful control center for you.
+                </p>
+            </div>
+
+            <div class="mt-14 grid gap-6 lg:grid-cols-2">
+                {{-- Tenant --}}
+                <article class="group relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.08] to-white/[0.02] p-8 transition hover:border-violet-400/40">
+                    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-400/70 to-transparent"></div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-500/15 text-violet-300 ring-1 ring-violet-400/25">
+                            <x-heroicon-o-user-group class="h-6 w-6" />
+                        </div>
+                        <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-white/60">Tenant portal</span>
+                    </div>
+                    <h3 class="mt-6 text-2xl font-semibold">Tenant Workspace</h3>
+                    <p class="mt-3 text-sm leading-relaxed text-white/60">
+                        Give every team a focused home. Members manage projects, collaborate on tasks and keep work moving inside their own isolated space.
+                    </p>
+                    <ul class="mt-6 space-y-3 text-sm text-white/70">
+                        @foreach (['Seamless team switching with isolated data', 'Projects, tasks and members in one place', 'Billing and plan upgrades self-serve'] as $item)
+                            <li class="flex items-start gap-3">
+                                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet-500/15 text-violet-300">
+                                    <x-heroicon-o-check class="h-3.5 w-3.5" />
+                                </span>
+                                {{ $item }}
+                            </li>
+                        @endforeach
+                    </ul>
+                    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                        <a href="{{ Route::has('filament.tenant.auth.login') ? route('filament.tenant.auth.login') : (Route::has('login') ? route('login') : '#') }}" class="flex-1 rounded-xl bg-violet-500 px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-violet-400">
+                            Access tenant portal
+                        </a>
+                        @if (Route::has('filament.tenant.auth.register'))
+                            <a href="{{ route('filament.tenant.auth.register') }}" class="flex-1 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-white/10">
+                                Create account
+                            </a>
+                        @endif
+                    </div>
+                </article>
+
+                {{-- Admin --}}
+                <article class="group relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.08] to-white/[0.02] p-8 transition hover:border-cyan-400/40">
+                    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent"></div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-300 ring-1 ring-cyan-400/25">
+                            <x-heroicon-o-shield-check class="h-6 w-6" />
+                        </div>
+                        <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-white/60">Admin panel</span>
+                    </div>
+                    <h3 class="mt-6 text-2xl font-semibold">Administrator Control Center</h3>
+                    <p class="mt-3 text-sm leading-relaxed text-white/60">
+                        Oversee the whole platform. Configure plans, manage tenants and monitor usage with streamlined administrative workflows.
+                    </p>
+                    <ul class="mt-6 space-y-3 text-sm text-white/70">
+                        @foreach (['Real-time analytics across tenants and subscriptions', 'Centralized billing, roles and security', 'Full control over plans, products and orders'] as $item)
+                            <li class="flex items-start gap-3">
+                                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-500/15 text-cyan-300">
+                                    <x-heroicon-o-check class="h-3.5 w-3.5" />
+                                </span>
+                                {{ $item }}
+                            </li>
+                        @endforeach
+                    </ul>
+                    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                        <a href="{{ Route::has('filament.admin.auth.login') ? route('filament.admin.auth.login') : (Route::has('login') ? route('login') : '#') }}" class="flex-1 rounded-xl bg-cyan-500 px-5 py-3 text-center text-sm font-semibold text-slate-950 transition hover:bg-cyan-400">
+                            Open admin panel
+                        </a>
+                        <a href="#pricing" class="flex-1 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-white/10">
+                            View plans
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    {{-- ================= PRICING ================= --}}
+    @if ($plans->isNotEmpty())
+        <section id="pricing" class="bg-slate-50 py-24 dark:bg-slate-950">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="mx-auto max-w-2xl text-center">
+                    <span class="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-violet-600 dark:border-violet-400/20 dark:bg-violet-500/10 dark:text-violet-300">
+                        <x-heroicon-o-wallet class="h-4 w-4" />
+                        Pricing
+                    </span>
+                    <h2 class="mt-5 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+                        Simple, transparent pricing
+                    </h2>
+                    <p class="mt-4 text-lg text-slate-600 dark:text-slate-400">
+                        Choose the plan that fits your team. Every plan starts with a free trial.
+                    </p>
+                </div>
+
+                <div class="mt-14 grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($plans as $plan)
+                        @php
+                            $isFeatured = (bool) $plan->is_featured;
+                            $price = (float) $plan->price;
+                            $priceLabel = $price == floor($price) ? number_format($price, 0) : number_format($price, 2);
+                        @endphp
+                        <div class="relative flex h-full flex-col rounded-3xl border p-8 transition duration-300 {{ $isFeatured ? 'border-transparent bg-gradient-to-b from-violet-600 to-indigo-700 text-white shadow-2xl shadow-violet-900/30 lg:-translate-y-3' : 'border-slate-200 bg-white text-slate-900 shadow-sm hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-white/[0.03] dark:text-white' }}">
+                            @if ($isFeatured)
+                                <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-white px-4 py-1 text-xs font-bold uppercase tracking-wide text-violet-700 shadow">
+                                    Most popular
+                                </span>
+                            @endif
+
+                            <h3 class="text-xl font-semibold">{{ $plan->name }}</h3>
+                            <p class="mt-2 text-sm {{ $isFeatured ? 'text-white/70' : 'text-slate-500 dark:text-slate-400' }}">
+                                {{ $plan->description }}
+                            </p>
+
+                            <div class="mt-6 flex items-baseline gap-1">
+                                <span class="text-4xl font-bold">${{ $priceLabel }}</span>
+                                <span class="text-sm {{ $isFeatured ? 'text-white/70' : 'text-slate-500 dark:text-slate-400' }}">/{{ $plan->interval }}</span>
+                            </div>
+                            @if ($plan->trial_days > 0)
+                                <p class="mt-1 text-xs {{ $isFeatured ? 'text-white/70' : 'text-violet-600 dark:text-violet-300' }}">
+                                    {{ $plan->trial_days }}-day free trial included
+                                </p>
+                            @endif
+
+                            <ul class="mt-8 flex-1 space-y-3 text-sm">
+                                @forelse ($plan->features->sortBy('sort_order') as $feature)
+                                    <li class="flex items-center justify-between gap-4">
+                                        <span class="{{ $isFeatured ? 'text-white/80' : 'text-slate-600 dark:text-slate-300' }}">{{ $feature->name }}</span>
+                                        @if (is_bool($feature->value))
+                                            @if ($feature->value)
+                                                <x-heroicon-o-check-circle class="h-5 w-5 shrink-0 {{ $isFeatured ? 'text-emerald-300' : 'text-emerald-500' }}" />
+                                            @else
+                                                <x-heroicon-o-x-mark class="h-5 w-5 shrink-0 {{ $isFeatured ? 'text-white/40' : 'text-slate-300 dark:text-slate-600' }}" />
+                                            @endif
+                                        @else
+                                            <span class="shrink-0 font-medium {{ $isFeatured ? 'text-white' : 'text-slate-900 dark:text-white' }}">{{ $feature->value }}</span>
+                                        @endif
+                                    </li>
+                                @empty
+                                    <li class="{{ $isFeatured ? 'text-white/70' : 'text-slate-500 dark:text-slate-400' }}">
+                                        Everything you need to get started.
+                                    </li>
+                                @endforelse
+                            </ul>
+
+                            <a href="{{ Route::has('filament.tenant.auth.register') ? route('filament.tenant.auth.register') : (Route::has('register') ? route('register') : '#') }}" class="mt-8 block rounded-xl px-5 py-3 text-center text-sm font-semibold transition {{ $isFeatured ? 'bg-white text-violet-700 hover:bg-slate-100' : 'bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200' }}">
+                                Get started
+                            </a>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- ================= FINAL CTA ================= --}}
+    <section class="bg-white py-24 dark:bg-slate-900">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-violet-600 via-indigo-600 to-fuchsia-600 px-6 py-16 text-center shadow-2xl shadow-violet-900/30 sm:px-16">
+                <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+                    <div class="absolute -left-16 -top-16 h-64 w-64 rounded-full bg-white/10 blur-3xl"></div>
+                    <div class="absolute -bottom-20 -right-10 h-72 w-72 rounded-full bg-cyan-300/20 blur-3xl"></div>
+                </div>
+                <div class="relative mx-auto max-w-2xl">
+                    <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                        Ready to build your SaaS?
+                    </h2>
+                    <p class="mt-4 text-lg text-white/80">
+                        Start your free trial today. No credit card required.
+                    </p>
+                    <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                        @if (Route::has('register'))
+                            <a href="{{ route('register') }}" class="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm font-semibold text-violet-700 shadow-lg transition hover:bg-slate-100 sm:w-auto">
+                                Start free trial
+                                <x-heroicon-o-arrow-right class="h-4 w-4 transition group-hover:translate-x-0.5" />
+                            </a>
+                        @endif
+                        <a href="#features" class="inline-flex w-full items-center justify-center rounded-xl border border-white/25 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20 sm:w-auto">
+                            Explore features
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
 @endsection
-
-
