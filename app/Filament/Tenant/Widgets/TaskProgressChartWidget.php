@@ -20,47 +20,37 @@ class TaskProgressChartWidget extends ChartWidget
 
     protected static ?int $sort = 2;
 
-    public ?string $statusFilter = '';
-
-    public ?string $projectFilter = '';
-
-    public ?string $priorityFilter = '';
-
-    public ?string $assigneeFilter = '';
-
-    public ?string $dateRangeFilter = '30';
-
     public function getHeading(): string
     {
         $filters = [];
 
-        if ($this->statusFilter) {
-            $filters[] = ucfirst($this->statusFilter).' Tasks';
+        if ($status = $this->filters['status'] ?? null) {
+            $filters[] = ucfirst($status).' Tasks';
         } else {
             $filters[] = 'All Tasks';
         }
 
-        if ($this->projectFilter) {
-            $project = Project::find($this->projectFilter);
+        if ($projectId = $this->filters['project'] ?? null) {
+            $project = Project::find($projectId);
             if ($project) {
                 $filters[] = "in {$project->name}";
             }
         }
 
-        if ($this->assigneeFilter) {
-            $user = User::find($this->assigneeFilter);
+        if ($assigneeId = $this->filters['assignee'] ?? null) {
+            $user = User::find($assigneeId);
             if ($user) {
                 $filters[] = "assigned to {$user->name}";
             }
         }
 
-        $days = $this->dateRangeFilter ?? 30;
+        $days = $this->filters['dateRange'] ?? 30;
         $filters[] = "over last {$days} days";
 
         return implode(' ', $filters);
     }
 
-    public function filtersSchema(Schema $schema): Schema
+    public function filtersForm(Schema $schema): Schema
     {
         $currentTeam = Filament::getTenant();
 
@@ -74,9 +64,10 @@ class TaskProgressChartWidget extends ChartWidget
                 ->options(PriorityEnum::class),
             Select::make('assignee')
                 ->options(User::whereHas('teams', function ($query) use ($currentTeam) {
-                    $query->where('team_id', $currentTeam->id);
+                    $query->where('team_id', $currentTeam?->id);
                 })->pluck('name', 'id')->toArray()),
             Select::make('dateRange')
+                ->default('30')
                 ->options([
                     '7' => 'Last 7 days',
                     '30' => 'Last 30 days',
@@ -97,20 +88,22 @@ class TaskProgressChartWidget extends ChartWidget
             ];
         }
 
-        // Get task completion data for the last 30 days
-        $completedTasks = Task::when($this->filters['project'], function ($q) {
-            $q->where('project_id', $this->filters['project']);
+        $days = (int) ($this->filters['dateRange'] ?? 30);
+
+        // Get task completion data for the selected date range
+        $completedTasks = Task::when($this->filters['project'] ?? null, function ($q, $project) {
+            $q->where('project_id', $project);
         })
-            ->when($this->filters['status'], function ($q) {
-                $q->where('status', $this->filters['status']);
+            ->when($this->filters['status'] ?? null, function ($q, $status) {
+                $q->where('status', $status);
             })
-            ->when($this->filters['priority'], function ($q) {
-                $q->where('priority', $this->filters['priority']);
+            ->when($this->filters['priority'] ?? null, function ($q, $priority) {
+                $q->where('priority', $priority);
             })
-            ->when($this->filters['assignee'], function ($q) {
-                $q->where('assigned_by', $this->filters['assignee']);
+            ->when($this->filters['assignee'] ?? null, function ($q, $assignee) {
+                $q->where('assigned_by', $assignee);
             })
-            ->where('updated_at', '>=', Carbon::now()->subDays(30))
+            ->where('updated_at', '>=', Carbon::now()->subDays($days))
             ->get()
             ->groupBy(function ($task) {
                 return $task->updated_at->format('Y-m-d');
@@ -119,8 +112,8 @@ class TaskProgressChartWidget extends ChartWidget
         $labels = [];
         $completedData = [];
 
-        // Generate last 30 days
-        for ($i = 29; $i >= 0; $i--) {
+        // Generate the selected date range
+        for ($i = $days - 1; $i >= 0; $i--) {
             $date = Carbon::now()->subDays($i)->format('Y-m-d');
             $dateLabel = Carbon::now()->subDays($i)->format('M d');
 

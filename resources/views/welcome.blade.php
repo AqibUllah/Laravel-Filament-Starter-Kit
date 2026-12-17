@@ -33,8 +33,8 @@
         <div class="pointer-events-none absolute inset-0" aria-hidden="true">
             <div class="hero-grid absolute inset-0"></div>
             <div class="absolute -top-48 left-1/2 h-[38rem] w-[38rem] -translate-x-1/2 rounded-full bg-violet-400/20 blur-[150px] dark:bg-violet-600/30"></div>
-            <div class="absolute top-40 -left-32 h-96 w-96 rounded-full bg-fuchsia-400/15 blur-[130px] dark:bg-fuchsia-600/20"></div>
-            <div class="absolute top-24 -right-32 h-96 w-96 rounded-full bg-cyan-400/15 blur-[130px] dark:bg-cyan-500/20"></div>
+{{--            <div class="absolute top-40 -left-32 h-96 w-96 rounded-full bg-fuchsia-400/15 blur-[130px] dark:bg-fuchsia-600/20"></div>--}}
+{{--            <div class="absolute top-24 -right-32 h-96 w-96 rounded-full bg-cyan-400/15 blur-[130px] dark:bg-cyan-500/20"></div>--}}
         </div>
 
         <div class="relative mx-auto max-w-7xl px-4 pb-16 pt-32 sm:px-6 sm:pt-40 lg:px-8 lg:pb-24">
@@ -311,7 +311,7 @@
 
             <div class="mt-14 grid gap-6 lg:grid-cols-2">
                 {{-- Tenant --}}
-                <article class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm transition hover:border-violet-300 hover:shadow-xl dark:border-white/10 dark:bg-gradient-to-b dark:from-white/[0.08] dark:to-white/[0.02] dark:shadow-none dark:hover:border-violet-400/40">
+                <article class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm transition hover:border-violet-300 hover:shadow-xl dark:border-white/10 dark:bg-gradient-to-b dark:bg-violet-500/15 dark:from-white/[0.08] dark:to-white/[0.02] dark:shadow-none dark:hover:border-violet-400/40">
                     <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-400/70 to-transparent"></div>
                     <div class="flex items-center justify-between">
                         <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-100 text-violet-600 ring-1 ring-violet-200/60 dark:bg-violet-500/15 dark:text-violet-300 dark:ring-violet-400/25">
@@ -346,7 +346,7 @@
                 </article>
 
                 {{-- Admin --}}
-                <article class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm transition hover:border-cyan-300 hover:shadow-xl dark:border-white/10 dark:bg-gradient-to-b dark:from-white/[0.08] dark:to-white/[0.02] dark:shadow-none dark:hover:border-cyan-400/40">
+                <article class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white dark:bg-slate-900 p-8 shadow-sm transition hover:border-cyan-300 hover:shadow-xl dark:border-white/10 dark:bg-gradient-to-b dark:from-white/[0.08] dark:to-white/[0.02] dark:shadow-none dark:hover:border-cyan-400/40">
                     <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent"></div>
                     <div class="flex items-center justify-between">
                         <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-100 text-cyan-600 ring-1 ring-cyan-200/60 dark:bg-cyan-500/15 dark:text-cyan-300 dark:ring-cyan-400/25">
